@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta charset="utf-8" />
+  <title>VitiScan — Mieux comprendre son vignoble par l'analyse parcellaire</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="VitiScan — Mieux comprendre son vignoble par l'analyse parcellaire" />
+  <meta property="og:description" content="Prioriser les observations terrain et suivre l'évolution du vignoble avec des données contrôlées." />
+  <meta property="og:type" content="website" />
+  <meta name="description" content="VitiScan aide les exploitations viticoles à mieux lire les variations de leurs parcelles, prioriser les observations terrain et suivre l'évolution du vignoble avec des données contrôlées et une interprétation métier prudente." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; background: #FDFDFD; color: #16232A; font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: #32635D; text-decoration: none; }
+    a:hover { color: #3D8276; }
+    ::selection { background: rgba(93,179,162,0.35); }
+    .vs-burger { display: none; }
+    @media (max-width: 880px) {
+      .vs-nav { display: none !important; }
+      .vs-burger { display: inline-flex !important; }
+    }
+    @keyframes vsPulse { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.85; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</helmet>
+
+<header data-screen-label="Header" style="position: sticky; top: 0; z-index: 60; background: rgba(253,253,253,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(22,35,42,0.08); isolation: isolate;">
+  <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px); height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+    <a href="#haut" aria-label="VitiScan — retour en haut" style="display: flex; align-items: center; gap: 11px; color: #16232A;" style-focus="outline: 2px solid #5DB3A2; outline-offset: 3px; border-radius: 6px;">
+      <svg width="34" height="34" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+        <circle cx="28" cy="28" r="21" stroke="#2E3B42" stroke-width="3.4"></circle>
+        <circle cx="28" cy="20" r="5.3" fill="#5DB3A2"></circle>
+        <circle cx="20" cy="32" r="5.3" fill="#5DB3A2"></circle>
+        <circle cx="36" cy="32" r="5.3" fill="#5DB3A2"></circle>
+      </svg>
+      <span style="font-size: 19px; font-weight: 700; letter-spacing: -0.4px;">VitiScan</span>
+    </a>
+    <nav aria-label="Navigation principale" class="vs-nav" style="display: flex; align-items: center; gap: 30px;">
+      <a href="#benefices" style="font-size: 15px; font-weight: 500; color: #2E3B42;" style-hover="color: #32635D;" style-focus="outline: 2px solid #5DB3A2; outline-offset: 3px; border-radius: 4px;">Bénéfices</a>
+      <a href="#methode" style="font-size: 15px; font-weight: 500; color: #2E3B42;" style-hover="color: #32635D;" style-focus="outline: 2px solid #5DB3A2; outline-offset: 3px; border-radius: 4px;">Méthode</a>
+      <a href="#difference" style="font-size: 15px; font-weight: 500; color: #2E3B42;" style-hover="color: #32635D;" style-focus="outline: 2px solid #5DB3A2; outline-offset: 3px; border-radius: 4px;">Différence</a>
+      <a href="#contact" title="Demander une démonstration" style="font-size: 15px; font-weight: 500; color: #2E3B42;" style-hover="color: #32635D;" style-focus="outline: 2px solid #5DB3A2; outline-offset: 3px; border-radius: 4px;">Démo</a>
+      <a href="#demo" style="display: inline-flex; align-items: center; height: 42px; padding: 0 20px; background: #32635D; color: #FDFDFD; border-radius: 10px; font-size: 14.5px; font-weight: 600;" style-hover="background: #3D8276; color: #FDFDFD;" style-focus="outline: 2px solid #5DB3A2; outline-offset: 3px;">Demander une démonstration</a>
+    </nav>
+    <button class="vs-burger" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-label="Menu" style="align-items: center; justify-content: center; width: 44px; height: 44px; background: none; border: 1px solid rgba(22,35,42,0.15); border-radius: 10px; cursor: pointer; flex-shrink: 0;" style-focus="outline: 2px solid #5DB3A2; outline-offset: 3px;">
+      <sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="#16232A" stroke-width="2" stroke-linecap="round"></path></svg>
+      </sc-if>
+      <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="#16232A" stroke-width="2" stroke-linecap="round"></path></svg>
+      </sc-if>
+    </button>
+  </div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <nav aria-label="Menu mobile" style="position: absolute; top: 100%; left: 0; right: 0; z-index: 55; background: #16232A; border-top: 1px solid rgba(231,238,240,0.1); padding: 8px 24px 28px; display: flex; flex-direction: column; box-shadow: 0 32px 56px rgba(0,0,0,0.4); max-height: calc(100vh - 70px); overflow: auto;">
+      <a href="#benefices" onClick="{{ closeMenu }}" style="padding: 18px 4px; font-size: 20px; font-weight: 600; color: #E7EEF0; border-bottom: 1px solid rgba(231,238,240,0.1);" style-hover="color: #5DB3A2;" style-focus="outline: 2px solid #5DB3A2; outline-offset: 2px;">Bénéfices</a>
+      <a href="#methode" onClick="{{ closeMenu }}" style="padding: 18px 4px; font-size: 20px; font-weight: 600; color: #E7EEF0; border-bottom: 1px solid rgba(231,238,240,0.1);" style-hover="color: #5DB3A2;" style-focus="outline: 2px solid #5DB3A2; outline-offset: 2px;">Méthode</a>
+      <a href="#difference" onClick="{{ closeMenu }}" style="padding: 18px 4px; font-size: 20px; font-weight: 600; color: #E7EEF0; border-bottom: 1px solid rgba(231,238,240,0.1);" style-hover="color: #5DB3A2;" style-focus="outline: 2px solid #5DB3A2; outline-offset: 2px;">Différence</a>
+      <a href="#contact" title="Demander une démonstration" onClick="{{ closeMenu }}" style="padding: 18px 4px; font-size: 20px; font-weight: 600; color: #E7EEF0; border-bottom: 1px solid rgba(231,238,240,0.1);" style-hover="color: #5DB3A2;" style-focus="outline: 2px solid #5DB3A2; outline-offset: 2px;">Démo</a>
+      <a href="#demo" onClick="{{ closeMenu }}" style="margin-top: 28px; display: inline-flex; align-items: center; justify-content: center; height: 54px; background: #32635D; color: #FDFDFD; border-radius: 10px; font-size: 16px; font-weight: 600;" style-hover="background: #3D8276; color: #FDFDFD;" style-focus="outline: 2px solid #5DB3A2; outline-offset: 3px;">Demander une démonstration</a>
+    </nav>
+  </sc-if>
+</header>
+
+<main id="haut">
+
+  <section data-screen-label="Hero" style="background: #16232A; color: #E7EEF0; padding: clamp(56px, 8vw, 92px) clamp(20px, 4.5vw, 32px) clamp(64px, 9vw, 100px);">
+    <div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: clamp(40px, 6vw, 64px); align-items: center;">
+      <div style="flex: 1.1; min-width: min(420px, 100%);">
+        <p style="margin: 0 0 22px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #5DB3A2;">Analyse parcellaire pour exploitations viticoles</p>
+        <h1 style="margin: 0 0 24px; font-size: clamp(38px, 4.4vw, 58px); line-height: 1.08; font-weight: 700; letter-spacing: -0.025em; color: #FDFDFD; text-wrap: balance;">Mieux comprendre son vignoble, parcelle par parcelle.</h1>
+        <p style="margin: 0 0 36px; max-width: 560px; font-size: 18.5px; line-height: 1.6; color: #9CA4A8;">VitiScan aide les domaines, maisons et exploitations viticoles à repérer les variations de vigueur, prioriser les observations terrain et suivre l'évolution du vignoble avec des données contrôlées, lisibles et directement exploitables.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 28px;">
+          <a href="#demo" style="display: inline-flex; align-items: center; height: 52px; padding: 0 28px; background: #32635D; color: #FDFDFD; border-radius: 10px; font-size: 16px; font-weight: 600;" style-hover="background: #3D8276; color: #FDFDFD;" style-focus="outline: 2px solid #5DB3A2; outline-offset: 3px;">Demander une démonstration</a>
+          <a href="#methode" style="display: inline-flex; align-items: center; height: 52px; padding: 0 26px; background: transparent; color: #E7EEF0; border: 1px solid rgba(231,238,240,0.28); border-radius: 10px; font-size: 16px; font-weight: 500;" style-hover="border-color: #5DB3A2; color: #E7EEF0;" style-focus="outline: 2px solid #5DB3A2; outline-offset: 3px;">Voir la méthode</a>
+        </div>
+        <p style="margin: 0 0 30px; font-size: 14px; line-height: 1.7; color: #9CA4A8; max-width: 540px;">Pensé pour la viticulture. Contrôle qualité systématique. Interprétation prudente. Aucun diagnostic automatique non vérifié.</p>
+        <div style="border-top: 1px solid rgba(231,238,240,0.12); padding-top: 20px; max-width: 540px; display: flex; gap: 14px; align-items: baseline;">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #5DB3A2;">NOTE</span>
+          <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: #E7EEF0;">VitiScan ne remplace pas l'oeil du chef de culture. Il l'aide à cibler plus vite les zones qui méritent attention.</p>
+        </div>
+      </div>
+
+      <div style="flex: 1; min-width: min(400px, 100%);">
+        <div style="background: #FDFDFD; border-radius: 16px; padding: 22px 22px 20px; color: #16232A; box-shadow: 0 24px 60px rgba(0,0,0,0.35);">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.1em; color: #66757B;">PARCELLE AY-0042 · LES CRAYÈRES · 0,86 HA</span>
+            <span style="display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; background: rgba(93,179,162,0.14); border: 1px solid rgba(93,179,162,0.5); font-size: 12.5px; font-weight: 600; color: #234F4B; white-space: nowrap;">
+              <span style="width: 7px; height: 7px; border-radius: 50%; background: #5DB3A2;"></span>
+              Zone à observer
+            </span>
+          </div>
+          <svg viewBox="0 0 560 380" style="display: block; width: 100%; height: auto; border-radius: 10px; background: #F4F7F6;" role="img" aria-label="Carte stylisée d'une parcelle avec trois zones de vigueur">
+            <defs>
+              <pattern id="vsrows" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+                <line x1="0" y1="0" x2="0" y2="14" stroke="#2E3B42" stroke-opacity="0.16" stroke-width="1.4"></line>
+              </pattern>
+              <clipPath id="vsparcel">
+                <path d="M 78 96 L 292 46 L 486 92 L 508 268 L 300 342 L 92 292 Z"></path>
+              </clipPath>
+            </defs>
+            <path d="M 78 96 L 292 46 L 486 92 L 508 268 L 300 342 L 92 292 Z" fill="#FDFDFD"></path>
+            <g clip-path="url(#vsparcel)">
+              <rect x="0" y="0" width="560" height="380" fill="url(#vsrows)"></rect>
+              <path d="M 78 96 L 220 66 L 238 176 L 128 208 Z" fill="rgba(93,179,162,0.85)"></path>
+              <path d="M 220 66 L 292 46 L 420 78 L 400 200 L 238 176 Z" fill="rgba(93,179,162,0.42)"></path>
+              <path d="M 128 208 L 400 200 L 486 240 L 470 282 L 300 342 L 92 292 Z" fill="rgba(93,179,162,0.14)"></path>
+            </g>
+            <path d="M 78 96 L 292 46 L 486 92 L 508 268 L 300 342 L 92 292 Z" fill="none" stroke="#2E3B42" stroke-width="2" stroke-linejoin="round"></path>
+            <circle cx="158" cy="136" r="26" fill="none" stroke="#234F4B" stroke-width="2" style="animation: vsPulse 3.4s ease-in-out infinite;"></circle>
+            <circle cx="158" cy="136" r="4" fill="#234F4B"></circle>
+            <line x1="420" y1="332" x2="500" y2="332" stroke="#66757B" stroke-width="1.5"></line>
+            <line x1="420" y1="327" x2="420" y2="337" stroke="#66757B" stroke-width="1.5"></line>
+            <line x1="500" y1="327" x2="500" y2="337" stroke="#66757B" stroke-width="1.5"></line>
+            <text x="460" y="322" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#66757B">50 m</text>
+          </svg>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px;">
+            <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px;">
+              <li style="display: flex; align-items: center; gap: 9px; font-size: 13px; color: #2E3B42;"><span style="width: 11px; height: 11px; border-radius: 3px; background: rgba(93,179,162,0.85);"></span>Écart marqué — à observer en priorité</li>
+              <li style="display: flex; align-items: center; gap: 9px; font-size: 13px; color: #2E3B42;"><span style="width: 11px; height: 11px; border-radius: 3px; background: rgba(93,179,162,0.42);"></span>Écart modéré — à suivre</li>
+              <li style="display: flex; align-items: center; gap: 9px; font-size: 13px; color: #2E3B42;"><span style="width: 11px; height: 11px; border-radius: 3px; background: rgba(93,179,162,0.14); border: 1px solid rgba(46,59,66,0.2);"></span>Zone homogène</li>
+            </ul>
+            <div style="min-width: 150px;">
+              <p style="margin: 0 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.16em; color: #66757B;">CONFIANCE</p>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width: 110px; height: 6px; border-radius: 999px; background: rgba(22,35,42,0.1); overflow: hidden;">
+                  <div style="width: 78%; height: 100%; border-radius: 999px; background: #32635D;"></div>
+                </div>
+                <span style="font-size: 14px; font-weight: 700; color: #16232A;">78/100</span>
+              </div>
+            </div>
+          </div>
+          <p style="margin: 14px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; color: #9CA4A8;">EXEMPLE ILLUSTRATIF · DONNÉES FICTIVES</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Proposition de valeur" style="background: #FDFDFD; padding: clamp(64px, 9vw, 104px) clamp(20px, 4.5vw, 32px);">
+    <div style="max-width: 1160px; margin: 0 auto;">
+      <p style="margin: 0 0 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #32635D;">01 · Proposition de valeur</p>
+      <h2 style="margin: 0 0 22px; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; max-width: 700px;">Des cartes utiles, pas de simples images.</h2>
+      <p style="margin: 0 0 56px; max-width: 720px; font-size: 17px; line-height: 1.65; color: #2E3B42;">Une image seule ne suffit pas à prendre une décision. VitiScan sélectionne les données pertinentes, contrôle leur qualité, les relie au contexte viticole et restitue les écarts observés sous une forme claire : zones à suivre, points de vigilance, niveau de confiance et actions terrain possibles.</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px;">
+        <article style="border: 1px solid rgba(22,35,42,0.1); border-radius: 14px; padding: 30px 28px; background: #FDFDFD; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;" style-hover="border-color: rgba(50,99,93,0.45); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(22,35,42,0.08);">
+          <p style="margin: 0 0 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #5DB3A2;">B·1</p>
+          <h3 style="margin: 0 0 12px; font-size: 19px; font-weight: 650; letter-spacing: -0.01em;">Repérer les différences visibles entre parcelles</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #2E3B42;">Comparer les zones plus ou moins vigoureuses et suivre leur évolution dans le temps.</p>
+        </article>
+        <article style="border: 1px solid rgba(22,35,42,0.1); border-radius: 14px; padding: 30px 28px; background: #FDFDFD; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;" style-hover="border-color: rgba(50,99,93,0.45); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(22,35,42,0.08);">
+          <p style="margin: 0 0 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #5DB3A2;">B·2</p>
+          <h3 style="margin: 0 0 12px; font-size: 19px; font-weight: 650; letter-spacing: -0.01em;">Prioriser les observations terrain</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #2E3B42;">Orienter les visites vers les zones qui présentent un signal particulier, au lieu de parcourir l'ensemble du vignoble sans hiérarchie.</p>
+        </article>
+        <article style="border: 1px solid rgba(22,35,42,0.1); border-radius: 14px; padding: 30px 28px; background: #FDFDFD; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;" style-hover="border-color: rgba(50,99,93,0.45); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(22,35,42,0.08);">
+          <p style="margin: 0 0 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #5DB3A2;">B·3</p>
+          <h3 style="margin: 0 0 12px; font-size: 19px; font-weight: 650; letter-spacing: -0.01em;">Documenter les décisions techniques</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #2E3B42;">Conserver une trace datée des observations, des cartes, des limites de l'analyse et des suites recommandées.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Défis" style="background: #FDFDFD; padding: 0 clamp(20px, 4.5vw, 32px) clamp(64px, 9vw, 104px);">
+    <div style="max-width: 1160px; margin: 0 auto; border-top: 1px solid rgba(22,35,42,0.08); padding-top: clamp(56px, 8vw, 96px);">
+      <p style="margin: 0 0 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #32635D;">02 · Les défis des exploitations viticoles</p>
+      <h2 style="margin: 0 0 22px; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; max-width: 720px;">Le vignoble change vite. Le temps terrain reste limité.</h2>
+      <p style="margin: 0 0 52px; max-width: 740px; font-size: 17px; line-height: 1.65; color: #2E3B42;">Entre météo, pression sanitaire, vigueur, sols, disponibilité des équipes et objectifs qualitatifs, les décisions techniques demandent une lecture fine du vignoble. Pourtant, toutes les parcelles ne peuvent pas être observées avec le même niveau d'attention chaque semaine.</p>
+      <ul style="list-style: none; margin: 0 0 64px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 18px 40px;">
+        <li style="display: flex; gap: 14px; align-items: baseline; font-size: 16.5px; line-height: 1.55; color: #2E3B42; border-bottom: 1px solid rgba(22,35,42,0.08); padding-bottom: 18px;"><span style="width: 8px; height: 8px; border-radius: 2px; background: #5DB3A2; flex-shrink: 0; transform: translateY(-2px);"></span>Les variations intra-parcellaires sont parfois visibles trop tard.</li>
+        <li style="display: flex; gap: 14px; align-items: baseline; font-size: 16.5px; line-height: 1.55; color: #2E3B42; border-bottom: 1px solid rgba(22,35,42,0.08); padding-bottom: 18px;"><span style="width: 8px; height: 8px; border-radius: 2px; background: #5DB3A2; flex-shrink: 0; transform: translateY(-2px);"></span>Les observations terrain prennent du temps et dépendent des priorités du moment.</li>
+        <li style="display: flex; gap: 14px; align-items: baseline; font-size: 16.5px; line-height: 1.55; color: #2E3B42; border-bottom: 1px solid rgba(22,35,42,0.08); padding-bottom: 18px;"><span style="width: 8px; height: 8px; border-radius: 2px; background: #5DB3A2; flex-shrink: 0; transform: translateY(-2px);"></span>Une même parcelle peut présenter des zones très différentes.</li>
+        <li style="display: flex; gap: 14px; align-items: baseline; font-size: 16.5px; line-height: 1.55; color: #2E3B42; border-bottom: 1px solid rgba(22,35,42,0.08); padding-bottom: 18px;"><span style="width: 8px; height: 8px; border-radius: 2px; background: #5DB3A2; flex-shrink: 0; transform: translateY(-2px);"></span>Les données disponibles sont souvent dispersées ou trop techniques.</li>
+        <li style="display: flex; gap: 14px; align-items: baseline; font-size: 16.5px; line-height: 1.55; color: #2E3B42; border-bottom: 1px solid rgba(22,35,42,0.08); padding-bottom: 18px;"><span style="width: 8px; height: 8px; border-radius: 2px; background: #5DB3A2; flex-shrink: 0; transform: translateY(-2px);"></span>Les cartes génériques manquent d'interprétation métier.</li>
+        <li style="display: flex; gap: 14px; align-items: baseline; font-size: 16.5px; line-height: 1.55; color: #2E3B42; border-bottom: 1px solid rgba(22,35,42,0.08); padding-bottom: 18px;"><span style="width: 8px; height: 8px; border-radius: 2px; background: #5DB3A2; flex-shrink: 0; transform: translateY(-2px);"></span>Les outils trop complexes finissent rarement utilisés au quotidien.</li>
+      </ul>
+      <p style="margin: 0 auto; max-width: 760px; text-align: center; font-size: 23px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; color: #16232A; text-wrap: balance;">VitiScan part d'un principe simple : l'information doit aider le terrain, pas l'éloigner.</p>
+    </div>
+  </section>
+
+  <section data-screen-label="Pourquoi VitiScan" style="background: #FDFDFD; padding: 0 clamp(20px, 4.5vw, 32px) clamp(64px, 9vw, 104px);">
+    <div style="max-width: 1160px; margin: 0 auto; border-top: 1px solid rgba(22,35,42,0.08); padding-top: clamp(56px, 8vw, 96px); display: flex; flex-wrap: wrap; gap: clamp(40px, 6vw, 64px);">
+      <div style="flex: 1; min-width: min(380px, 100%);">
+        <p style="margin: 0 0 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #32635D;">03 · Pourquoi VitiScan</p>
+        <h2 style="margin: 0 0 22px; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em;">Une lecture viticole, pas un tableau de bord satellite.</h2>
+        <p style="margin: 0 0 18px; font-size: 17px; line-height: 1.65; color: #2E3B42;">VitiScan a été conçu pour répondre à une question concrète : quelle information peut aider une exploitation viticole à décider où regarder, quoi comparer et comment suivre l'évolution d'une parcelle ?</p>
+        <p style="margin: 0; font-size: 17px; line-height: 1.65; color: #2E3B42;">La technologie reste en arrière-plan. Ce qui compte, c'est la qualité de la donnée, la pertinence de la date, la fiabilité du périmètre analysé et la prudence de l'interprétation.</p>
+      </div>
+      <ul style="flex: 1; min-width: min(380px, 100%); list-style: none; margin: 0; padding: 8px 0 0; display: flex; flex-direction: column; gap: 0;">
+        <li style="display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid rgba(22,35,42,0.08); font-size: 16px; line-height: 1.55; color: #16232A; font-weight: 500;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #5DB3A2; flex-shrink: 0; transform: translateY(-2px);"></span>Identification rigoureuse des parcelles avant analyse.</li>
+        <li style="display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid rgba(22,35,42,0.08); font-size: 16px; line-height: 1.55; color: #16232A; font-weight: 500;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #5DB3A2; flex-shrink: 0; transform: translateY(-2px);"></span>Sélection des images selon leur utilité réelle, pas seulement leur disponibilité.</li>
+        <li style="display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid rgba(22,35,42,0.08); font-size: 16px; line-height: 1.55; color: #16232A; font-weight: 500;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #5DB3A2; flex-shrink: 0; transform: translateY(-2px);"></span>Contrôle qualité avant toute interprétation.</li>
+        <li style="display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid rgba(22,35,42,0.08); font-size: 16px; line-height: 1.55; color: #16232A; font-weight: 500;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #5DB3A2; flex-shrink: 0; transform: translateY(-2px);"></span>Cartes simples centrées sur les écarts utiles.</li>
+        <li style="display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid rgba(22,35,42,0.08); font-size: 16px; line-height: 1.55; color: #16232A; font-weight: 500;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #5DB3A2; flex-shrink: 0; transform: translateY(-2px);"></span>Restitution avec niveau de confiance et limites explicites.</li>
+        <li style="display: flex; gap: 16px; align-items: baseline; padding: 16px 0; font-size: 16px; line-height: 1.55; color: #16232A; font-weight: 500;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #5DB3A2; flex-shrink: 0; transform: translateY(-2px);"></span>Recommandations orientées terrain : zone à observer, point à vérifier, donnée manquante.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="methode" data-screen-label="Méthode — 5 étapes" style="background: #FDFDFD; padding: 0 clamp(20px, 4.5vw, 32px) clamp(64px, 9vw, 104px);">
+    <div style="max-width: 1160px; margin: 0 auto; border-top: 1px solid rgba(22,35,42,0.08); padding-top: clamp(56px, 8vw, 96px);">
+      <p style="margin: 0 0 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #32635D;">04 · Fonctionnement</p>
+      <h2 style="margin: 0 0 56px; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em;">De la parcelle au rapport terrain.</h2>
+      <ol style="list-style: none; margin: 0; padding: 0; max-width: 860px; display: flex; flex-direction: column;">
+        <li style="display: grid; grid-template-columns: clamp(56px, 9vw, 72px) 1fr; gap: clamp(16px, 3vw, 28px); padding: 0 0 44px; position: relative;">
+          <div style="position: relative;">
+            <span style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid rgba(50,99,93,0.4); font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 500; color: #32635D; background: #FDFDFD; position: relative; z-index: 1;">01</span>
+            <span style="position: absolute; left: 24px; top: 52px; bottom: -44px; width: 1px; background: rgba(22,35,42,0.12);"></span>
+          </div>
+          <div>
+            <h3 style="margin: 4px 0 10px; font-size: 20px; font-weight: 650; letter-spacing: -0.01em;">Vérifier la parcelle</h3>
+            <p style="margin: 0; max-width: 640px; font-size: 16px; line-height: 1.65; color: #2E3B42;">VitiScan commence par confirmer la parcelle : référence cadastrale, commune, lieu-dit, surface, contexte viticole et périmètre réellement analysable. Si la parcelle est incertaine, l'analyse s'arrête.</p>
+          </div>
+        </li>
+        <li style="display: grid; grid-template-columns: clamp(56px, 9vw, 72px) 1fr; gap: clamp(16px, 3vw, 28px); padding: 0 0 44px; position: relative;">
+          <div style="position: relative;">
+            <span style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid rgba(50,99,93,0.4); font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 500; color: #32635D; background: #FDFDFD; position: relative; z-index: 1;">02</span>
+            <span style="position: absolute; left: 24px; top: 52px; bottom: -44px; width: 1px; background: rgba(22,35,42,0.12);"></span>
+          </div>
+          <div>
+            <h3 style="margin: 4px 0 10px; font-size: 20px; font-weight: 650; letter-spacing: -0.01em;">Choisir la meilleure donnée disponible</h3>
+            <p style="margin: 0; max-width: 640px; font-size: 16px; line-height: 1.65; color: #2E3B42;">La plateforme compare les sources disponibles selon la date, la résolution, les nuages, les ombres, la saison viticole, les bandes disponibles et le coût. L'image la plus récente n'est pas toujours la plus utile.</p>
+          </div>
+        </li>
+        <li style="display: grid; grid-template-columns: clamp(56px, 9vw, 72px) 1fr; gap: clamp(16px, 3vw, 28px); padding: 0 0 44px; position: relative;">
+          <div style="position: relative;">
+            <span style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid rgba(50,99,93,0.4); font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 500; color: #32635D; background: #FDFDFD; position: relative; z-index: 1;">03</span>
+            <span style="position: absolute; left: 24px; top: 52px; bottom: -44px; width: 1px; background: rgba(22,35,42,0.12);"></span>
+          </div>
+          <div>
+            <h3 style="margin: 4px 0 10px; font-size: 20px; font-weight: 650; letter-spacing: -0.01em;">Contrôler la qualité</h3>
+            <p style="margin: 0; max-width: 640px; font-size: 16px; line-height: 1.65; color: #2E3B42;">Nuages, ombres, brume, pixels insuffisants, mauvais calage, bordures ou chemins : chaque analyse passe par un contrôle qualité. Si la qualité est insuffisante, VitiScan le signale clairement.</p>
+          </div>
+        </li>
+        <li style="display: grid; grid-template-columns: clamp(56px, 9vw, 72px) 1fr; gap: clamp(16px, 3vw, 28px); padding: 0 0 44px; position: relative;">
+          <div style="position: relative;">
+            <span style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid rgba(50,99,93,0.4); font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 500; color: #32635D; background: #FDFDFD; position: relative; z-index: 1;">04</span>
+            <span style="position: absolute; left: 24px; top: 52px; bottom: -44px; width: 1px; background: rgba(22,35,42,0.12);"></span>
+          </div>
+          <div>
+            <h3 style="margin: 4px 0 10px; font-size: 20px; font-weight: 650; letter-spacing: -0.01em;">Produire une carte lisible</h3>
+            <p style="margin: 0; max-width: 640px; font-size: 16px; line-height: 1.65; color: #2E3B42;">Les indices et statistiques sont traduits en zones simples : secteurs homogènes, écarts relatifs, zones stables ou zones à surveiller selon les données disponibles.</p>
+          </div>
+        </li>
+        <li style="display: grid; grid-template-columns: clamp(56px, 9vw, 72px) 1fr; gap: clamp(16px, 3vw, 28px);">
+          <div>
+            <span style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: #32635D; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 500; color: #FDFDFD;">05</span>
+          </div>
+          <div>
+            <h3 style="margin: 4px 0 10px; font-size: 20px; font-weight: 650; letter-spacing: -0.01em;">Restituer une lecture prudente</h3>
+            <p style="margin: 0; max-width: 640px; font-size: 16px; line-height: 1.65; color: #2E3B42;">Le rapport distingue ce qui est observé, ce qui est seulement compatible avec une hypothèse agronomique, ce qui doit être vérifié sur le terrain et le niveau de confiance associé.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="benefices" data-screen-label="Bénéfices" style="background: #FDFDFD; padding: 0 clamp(20px, 4.5vw, 32px) clamp(64px, 9vw, 104px);">
+    <div style="max-width: 1160px; margin: 0 auto; border-top: 1px solid rgba(22,35,42,0.08); padding-top: clamp(56px, 8vw, 96px);">
+      <p style="margin: 0 0 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #32635D;">05 · Les bénéfices</p>
+      <h2 style="margin: 0 0 56px; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em;">Des décisions plus ciblées pendant la saison.</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px;">
+        <article style="border: 1px solid rgba(22,35,42,0.1); border-radius: 14px; padding: 28px; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;" style-hover="border-color: rgba(50,99,93,0.45); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(22,35,42,0.08);">
+          <h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 650; letter-spacing: -0.01em;">Mieux connaître son vignoble</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #2E3B42;">Identifier les écarts récurrents entre parcelles ou à l'intérieur d'une même parcelle, avec une trace objective et datée.</p>
+        </article>
+        <article style="border: 1px solid rgba(22,35,42,0.1); border-radius: 14px; padding: 28px; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;" style-hover="border-color: rgba(50,99,93,0.45); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(22,35,42,0.08);">
+          <h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 650; letter-spacing: -0.01em;">Gagner du temps dans les tournées terrain</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #2E3B42;">Prioriser les zones à observer lorsque les équipes disposent de peu de temps ou lorsque plusieurs parcelles demandent attention.</p>
+        </article>
+        <article style="border: 1px solid rgba(22,35,42,0.1); border-radius: 14px; padding: 28px; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;" style-hover="border-color: rgba(50,99,93,0.45); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(22,35,42,0.08);">
+          <h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 650; letter-spacing: -0.01em;">Cibler les vérifications avant d'agir</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #2E3B42;">Utiliser la donnée comme signal d'alerte ou de comparaison, pas comme diagnostic automatique.</p>
+        </article>
+        <article style="border: 1px solid rgba(22,35,42,0.1); border-radius: 14px; padding: 28px; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;" style-hover="border-color: rgba(50,99,93,0.45); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(22,35,42,0.08);">
+          <h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 650; letter-spacing: -0.01em;">Suivre l'évolution au fil de la saison</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #2E3B42;">Comparer les dates utiles pour mieux comprendre si une variation est ponctuelle, persistante ou liée à une étape particulière de la saison.</p>
+        </article>
+        <article style="border: 1px solid rgba(22,35,42,0.1); border-radius: 14px; padding: 28px; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;" style-hover="border-color: rgba(50,99,93,0.45); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(22,35,42,0.08);">
+          <h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 650; letter-spacing: -0.01em;">Limiter les interventions inutiles</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #2E3B42;">Mieux qualifier les zones avant de mobiliser du temps, du matériel ou une intervention technique.</p>
+        </article>
+        <article style="border: 1px solid rgba(22,35,42,0.1); border-radius: 14px; padding: 28px; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;" style-hover="border-color: rgba(50,99,93,0.45); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(22,35,42,0.08);">
+          <h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 650; letter-spacing: -0.01em;">Préserver le potentiel qualitatif</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #2E3B42;">Repérer plus tôt certaines zones à surveiller peut aider à protéger la régularité et la qualité du raisin, sous réserve de validation terrain.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="difference" data-screen-label="Différence" style="background: #16232A; color: #E7EEF0; padding: clamp(64px, 9vw, 104px) clamp(20px, 4.5vw, 32px);">
+    <div style="max-width: 1160px; margin: 0 auto;">
+      <p style="margin: 0 0 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #5DB3A2;">06 · Ce qui rend VitiScan unique</p>
+      <h2 style="margin: 0 0 56px; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; color: #FDFDFD; max-width: 760px;">Une méthode construite pour éviter les mauvaises conclusions.</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 22px;">
+        <article style="background: rgba(231,238,240,0.04); border: 1px solid rgba(231,238,240,0.1); border-radius: 14px; padding: 28px; transition: border-color 0.2s;" style-hover="border-color: rgba(93,179,162,0.5);">
+          <p style="margin: 0 0 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #5DB3A2;">01</p>
+          <h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 650; color: #FDFDFD;">No Wrong Parcel</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9CA4A8;">Aucune analyse n'est lancée si le périmètre parcellaire n'est pas suffisamment confirmé.</p>
+        </article>
+        <article style="background: rgba(231,238,240,0.04); border: 1px solid rgba(231,238,240,0.1); border-radius: 14px; padding: 28px; transition: border-color 0.2s;" style-hover="border-color: rgba(93,179,162,0.5);">
+          <p style="margin: 0 0 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #5DB3A2;">02</p>
+          <h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 650; color: #FDFDFD;">Sélection intelligente des images</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9CA4A8;">VitiScan choisit la donnée la plus utile pour la question posée : résolution, date, qualité atmosphérique, saison et coût.</p>
+        </article>
+        <article style="background: rgba(231,238,240,0.04); border: 1px solid rgba(231,238,240,0.1); border-radius: 14px; padding: 28px; transition: border-color 0.2s;" style-hover="border-color: rgba(93,179,162,0.5);">
+          <p style="margin: 0 0 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #5DB3A2;">03</p>
+          <h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 650; color: #FDFDFD;">Contrôle qualité obligatoire</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9CA4A8;">Une carte n'est pas exploitée si les pixels utiles sont insuffisants ou si l'image ne permet pas une lecture fiable.</p>
+        </article>
+        <article style="background: rgba(231,238,240,0.04); border: 1px solid rgba(231,238,240,0.1); border-radius: 14px; padding: 28px; transition: border-color 0.2s;" style-hover="border-color: rgba(93,179,162,0.5);">
+          <p style="margin: 0 0 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #5DB3A2;">04</p>
+          <h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 650; color: #FDFDFD;">Interprétation métier</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9CA4A8;">Le résultat n'est pas une carte brute. Il est restitué avec une lecture viticole, des limites et des actions terrain possibles.</p>
+        </article>
+        <article style="background: rgba(231,238,240,0.04); border: 1px solid rgba(231,238,240,0.1); border-radius: 14px; padding: 28px; transition: border-color 0.2s;" style-hover="border-color: rgba(93,179,162,0.5);">
+          <p style="margin: 0 0 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #5DB3A2;">05</p>
+          <h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 650; color: #FDFDFD;">Prudence agronomique</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9CA4A8;">VitiScan ne prétend pas diagnostiquer une maladie, une carence ou un stress hydrique sans données suffisantes. Les hypothèses restent des hypothèses.</p>
+        </article>
+        <article style="background: rgba(231,238,240,0.04); border: 1px solid rgba(231,238,240,0.1); border-radius: 14px; padding: 28px; transition: border-color 0.2s;" style-hover="border-color: rgba(93,179,162,0.5);">
+          <p style="margin: 0 0 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #5DB3A2;">06</p>
+          <h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 650; color: #FDFDFD;">Traçabilité</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9CA4A8;">Chaque rapport indique les données utilisées, la date, les contrôles effectués, les limites et le niveau de confiance.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Exemple de restitution" style="background: #FDFDFD; padding: clamp(64px, 9vw, 104px) clamp(20px, 4.5vw, 32px);">
+    <div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: clamp(40px, 6vw, 64px); align-items: flex-start;">
+      <div style="flex: 1; min-width: min(380px, 100%);">
+        <p style="margin: 0 0 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #32635D;">07 · Exemple de restitution</p>
+        <h2 style="margin: 0 0 22px; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em;">Ce que reçoit l'exploitation.</h2>
+        <p style="margin: 0 0 20px; font-size: 17px; line-height: 1.65; color: #2E3B42;">Un rapport VitiScan doit être court, lisible et utilisable par une équipe technique. Il peut inclure :</p>
+        <ul style="list-style: none; margin: 0 0 28px; padding: 0; display: flex; flex-direction: column; gap: 10px;">
+          <li style="display: flex; gap: 13px; align-items: baseline; font-size: 15.5px; line-height: 1.55; color: #2E3B42;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #5DB3A2; flex-shrink: 0; transform: translateY(-2px);"></span>une carte par parcelle ou groupe de parcelles ;</li>
+          <li style="display: flex; gap: 13px; align-items: baseline; font-size: 15.5px; line-height: 1.55; color: #2E3B42;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #5DB3A2; flex-shrink: 0; transform: translateY(-2px);"></span>les zones à observer en priorité ;</li>
+          <li style="display: flex; gap: 13px; align-items: baseline; font-size: 15.5px; line-height: 1.55; color: #2E3B42;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #5DB3A2; flex-shrink: 0; transform: translateY(-2px);"></span>les écarts mesurés par rapport au reste de la parcelle ;</li>
+          <li style="display: flex; gap: 13px; align-items: baseline; font-size: 15.5px; line-height: 1.55; color: #2E3B42;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #5DB3A2; flex-shrink: 0; transform: translateY(-2px);"></span>les limites de l'analyse ;</li>
+          <li style="display: flex; gap: 13px; align-items: baseline; font-size: 15.5px; line-height: 1.55; color: #2E3B42;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #5DB3A2; flex-shrink: 0; transform: translateY(-2px);"></span>le niveau de confiance ;</li>
+          <li style="display: flex; gap: 13px; align-items: baseline; font-size: 15.5px; line-height: 1.55; color: #2E3B42;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #5DB3A2; flex-shrink: 0; transform: translateY(-2px);"></span>les suites terrain recommandées ;</li>
+          <li style="display: flex; gap: 13px; align-items: baseline; font-size: 15.5px; line-height: 1.55; color: #2E3B42;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #5DB3A2; flex-shrink: 0; transform: translateY(-2px);"></span>l'historique des comparaisons lorsque plusieurs dates sont disponibles.</li>
+        </ul>
+        <div style="border-top: 1px solid rgba(22,35,42,0.1); padding-top: 18px; display: flex; gap: 14px; align-items: baseline; max-width: 560px;">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #32635D;">NOTE</span>
+          <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: #2E3B42;">VitiScan ne transforme pas une image en certitude agronomique. Il transforme une donnée contrôlée en information de terrain à vérifier.</p>
+        </div>
+      </div>
+
+      <div style="flex: 1; min-width: min(380px, 100%);">
+        <div style="border: 1px solid rgba(22,35,42,0.12); border-radius: 16px; background: #FDFDFD; overflow: hidden; box-shadow: 0 18px 44px rgba(22,35,42,0.08);">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 24px; border-bottom: 1px solid rgba(22,35,42,0.08); background: #16232A;">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.12em; color: #E7EEF0;">RAPPORT · PARCELLE AY-0042 · 12 MAI 2026</span>
+            <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #E7EEF0;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #5DB3A2;"></span>Confiance 78/100</span>
+          </div>
+          <dl style="margin: 0; padding: 8px 24px;">
+            <div style="display: grid; grid-template-columns: clamp(110px, 26%, 168px) 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(22,35,42,0.08);">
+              <dt style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #66757B; text-transform: uppercase; padding-top: 2px;">Zones à observer</dt>
+              <dd style="margin: 0; font-size: 15px; line-height: 1.55; color: #16232A;">Secteur nord-ouest, rangs 12–18. Écart de vigueur persistant sur deux dates.</dd>
+            </div>
+            <div style="display: grid; grid-template-columns: clamp(110px, 26%, 168px) 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(22,35,42,0.08);">
+              <dt style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #66757B; text-transform: uppercase; padding-top: 2px;">Écart mesuré</dt>
+              <dd style="margin: 0; font-size: 15px; line-height: 1.55; color: #16232A;">−14 % par rapport à la médiane de la parcelle sur la zone signalée.</dd>
+            </div>
+            <div style="display: grid; grid-template-columns: clamp(110px, 26%, 168px) 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(22,35,42,0.08);">
+              <dt style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #66757B; text-transform: uppercase; padding-top: 2px;">Lecture</dt>
+              <dd style="margin: 0; font-size: 15px; line-height: 1.55; color: #16232A;">Signal compatible avec plusieurs causes possibles. Aucune conclusion sans vérification terrain.</dd>
+            </div>
+            <div style="display: grid; grid-template-columns: clamp(110px, 26%, 168px) 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(22,35,42,0.08);">
+              <dt style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #66757B; text-transform: uppercase; padding-top: 2px;">Limites</dt>
+              <dd style="margin: 0; font-size: 15px; line-height: 1.55; color: #16232A;">Ombres en bordure est ; 6 % de pixels exclus au contrôle qualité.</dd>
+            </div>
+            <div style="display: grid; grid-template-columns: clamp(110px, 26%, 168px) 1fr; gap: 16px; padding: 16px 0;">
+              <dt style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #66757B; text-transform: uppercase; padding-top: 2px;">Suite recommandée</dt>
+              <dd style="margin: 0; font-size: 15px; line-height: 1.55; color: #16232A;">Observation terrain des rangs signalés avant toute intervention.</dd>
+            </div>
+          </dl>
+          <p style="margin: 0; padding: 14px 24px 18px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; color: #9CA4A8; border-top: 1px solid rgba(22,35,42,0.08);">EXEMPLE ILLUSTRATIF · DONNÉES FICTIVES</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="ROI" style="background: #FDFDFD; padding: 0 clamp(20px, 4.5vw, 32px) clamp(64px, 9vw, 104px);">
+    <div style="max-width: 800px; margin: 0 auto; border-top: 1px solid rgba(22,35,42,0.08); padding-top: clamp(56px, 8vw, 96px); text-align: center;">
+      <p style="margin: 0 0 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #32635D;">08 · Retour sur investissement</p>
+      <h2 style="margin: 0 0 22px; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance;">Un retour sur investissement qui se construit par l'usage.</h2>
+      <p style="margin: 0 0 18px; font-size: 17px; line-height: 1.65; color: #2E3B42;">VitiScan peut contribuer à réduire le temps passé à chercher les zones problématiques, mieux cibler certaines observations, éviter des interventions mal orientées et améliorer la connaissance du vignoble au fil des saisons.</p>
+      <p style="margin: 0 0 36px; font-size: 17px; line-height: 1.65; color: #2E3B42;">Le retour dépend de la surface suivie, de l'organisation terrain, de la fréquence d'analyse et des décisions réellement prises à partir des rapports. Pour cette raison, VitiScan ne promet pas un chiffre de ROI générique. La démonstration vise à mesurer concrètement la valeur sur quelques parcelles pilotes.</p>
+      <a href="#demo" style="display: inline-flex; align-items: center; height: 50px; padding: 0 26px; border: 1.5px solid #32635D; color: #32635D; border-radius: 10px; font-size: 15.5px; font-weight: 600;" style-hover="background: #32635D; color: #FDFDFD;" style-focus="outline: 2px solid #5DB3A2; outline-offset: 3px;">Demander une démonstration sur une parcelle pilote</a>
+    </div>
+  </section>
+
+  <section data-screen-label="Pour qui" style="background: #FDFDFD; padding: 0 clamp(20px, 4.5vw, 32px) clamp(64px, 9vw, 104px);">
+    <div style="max-width: 1160px; margin: 0 auto; border-top: 1px solid rgba(22,35,42,0.08); padding-top: clamp(56px, 8vw, 96px);">
+      <p style="margin: 0 0 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #32635D;">09 · Pour qui</p>
+      <h2 style="margin: 0 0 22px; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em;">Conçu pour les professionnels de la vigne.</h2>
+      <p style="margin: 0 0 36px; max-width: 640px; font-size: 17px; line-height: 1.65; color: #2E3B42;">VitiScan s'adresse aux équipes qui veulent mieux prioriser leurs observations et garder une lecture claire de leurs parcelles pendant la saison.</p>
+      <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px;">
+        <li style="padding: 11px 20px; border: 1px solid #BBC5C5; border-radius: 999px; font-size: 15px; font-weight: 500; color: #2E3B42;">Exploitations viticoles</li>
+        <li style="padding: 11px 20px; border: 1px solid #BBC5C5; border-radius: 999px; font-size: 15px; font-weight: 500; color: #2E3B42;">Domaines indépendants</li>
+        <li style="padding: 11px 20px; border: 1px solid #BBC5C5; border-radius: 999px; font-size: 15px; font-weight: 500; color: #2E3B42;">Maisons de Champagne</li>
+        <li style="padding: 11px 20px; border: 1px solid #BBC5C5; border-radius: 999px; font-size: 15px; font-weight: 500; color: #2E3B42;">Caves coopératives</li>
+        <li style="padding: 11px 20px; border: 1px solid #BBC5C5; border-radius: 999px; font-size: 15px; font-weight: 500; color: #2E3B42;">Chefs de culture</li>
+        <li style="padding: 11px 20px; border: 1px solid #BBC5C5; border-radius: 999px; font-size: 15px; font-weight: 500; color: #2E3B42;">Responsables techniques</li>
+        <li style="padding: 11px 20px; border: 1px solid #BBC5C5; border-radius: 999px; font-size: 15px; font-weight: 500; color: #2E3B42;">Régisseurs</li>
+        <li style="padding: 11px 20px; border: 1px solid #BBC5C5; border-radius: 999px; font-size: 15px; font-weight: 500; color: #2E3B42;">Dirigeants d'exploitation</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq" data-screen-label="FAQ" style="background: #FDFDFD; padding: 0 clamp(20px, 4.5vw, 32px) clamp(64px, 9vw, 112px);">
+    <div style="max-width: 820px; margin: 0 auto; border-top: 1px solid rgba(22,35,42,0.08); padding-top: clamp(56px, 8vw, 96px);">
+      <p style="margin: 0 0 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #32635D;">10 · FAQ</p>
+      <h2 style="margin: 0 0 40px; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em;">Questions fréquentes.</h2>
+      <div>
+        <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="8">
+          <div style="border-bottom: 1px solid rgba(22,35,42,0.1);">
+            <button onClick="{{ f.toggle }}" aria-expanded="{{ f.open }}" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%; box-sizing: border-box; padding: 22px 4px; background: none; border: none; cursor: pointer; text-align: left; font-family: Inter, system-ui, sans-serif; font-size: 17px; font-weight: 600; color: #16232A; letter-spacing: -0.01em;" style-hover="color: #32635D;" style-focus="outline: 2px solid #5DB3A2; outline-offset: 2px; border-radius: 6px;">
+              <span>{{ f.q }}</span>
+              <span aria-hidden="true" style="font-size: 22px; font-weight: 400; color: #32635D; line-height: 1; flex-shrink: 0;">{{ f.icon }}</span>
+            </button>
+            <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+              <p style="margin: 0; padding: 0 40px 24px 4px; font-size: 16px; line-height: 1.65; color: #2E3B42;">{{ f.a }}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" data-screen-label="CTA final + formulaire" style="background: #16232A; color: #E7EEF0; padding: clamp(64px, 9vw, 104px) clamp(20px, 4.5vw, 32px);">
+    <div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: clamp(40px, 6vw, 72px);">
+      <div style="flex: 1; min-width: min(380px, 100%);">
+        <p style="margin: 0 0 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #5DB3A2;">11 · Démonstration</p>
+        <h2 style="margin: 0 0 22px; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; color: #FDFDFD;">Tester VitiScan sur vos parcelles.</h2>
+        <p style="margin: 0 0 28px; max-width: 520px; font-size: 17px; line-height: 1.65; color: #9CA4A8;">Demandez une démonstration pour évaluer ce que VitiScan peut apporter à votre exploitation : lecture parcellaire, priorisation terrain, contrôle qualité des données et rapport simple à partager avec l'équipe technique.</p>
+        <div style="border-top: 1px solid rgba(231,238,240,0.12); padding-top: 20px; max-width: 520px; display: flex; gap: 14px; align-items: baseline;">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #5DB3A2;">NOTE</span>
+          <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: #E7EEF0;">Contactez-nous pour une démonstration adaptée à votre exploitation. Une démonstration peut être préparée à partir d'une ou plusieurs parcelles identifiées.</p>
+        </div>
+      </div>
+
+      <div style="flex: 1; min-width: min(400px, 100%);">
+        <div style="background: #FDFDFD; color: #16232A; border-radius: 16px; padding: clamp(22px, 4vw, 36px) clamp(18px, 4vw, 34px);">
+          <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+            <form onSubmit="{{ onSubmit }}" style="display: flex; flex-direction: column; gap: 18px;">
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px;">
+                <div style="display: flex; flex-direction: column; gap: 7px; min-width: 0;">
+                  <label for="vs-nom" style="font-size: 13.5px; font-weight: 600; color: #2E3B42;">Prénom et nom</label>
+                  <input id="vs-nom" name="nom" type="text" required="required" style="width: 100%; box-sizing: border-box; min-width: 0; height: 46px; padding: 0 14px; border: 1px solid #BBC5C5; border-radius: 10px; font-size: 15px; font-family: Inter, system-ui, sans-serif; color: #16232A; background: #FDFDFD; outline: none;" style-focus="border-color: #32635D; box-shadow: 0 0 0 3px rgba(93,179,162,0.25);" />
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 7px; min-width: 0;">
+                  <label for="vs-org" style="font-size: 13.5px; font-weight: 600; color: #2E3B42;">Organisation / domaine</label>
+                  <input id="vs-org" name="organisation" type="text" required="required" style="width: 100%; box-sizing: border-box; min-width: 0; height: 46px; padding: 0 14px; border: 1px solid #BBC5C5; border-radius: 10px; font-size: 15px; font-family: Inter, system-ui, sans-serif; color: #16232A; background: #FDFDFD; outline: none;" style-focus="border-color: #32635D; box-shadow: 0 0 0 3px rgba(93,179,162,0.25);" />
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px;">
+                <div style="display: flex; flex-direction: column; gap: 7px; min-width: 0;">
+                  <label for="vs-fonction" style="font-size: 13.5px; font-weight: 600; color: #2E3B42;">Fonction</label>
+                  <input id="vs-fonction" name="fonction" type="text" style="width: 100%; box-sizing: border-box; min-width: 0; height: 46px; padding: 0 14px; border: 1px solid #BBC5C5; border-radius: 10px; font-size: 15px; font-family: Inter, system-ui, sans-serif; color: #16232A; background: #FDFDFD; outline: none;" style-focus="border-color: #32635D; box-shadow: 0 0 0 3px rgba(93,179,162,0.25);" />
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 7px; min-width: 0;">
+                  <label for="vs-email" style="font-size: 13.5px; font-weight: 600; color: #2E3B42;">Email professionnel</label>
+                  <input id="vs-email" name="email" type="email" required="required" style="width: 100%; box-sizing: border-box; min-width: 0; height: 46px; padding: 0 14px; border: 1px solid #BBC5C5; border-radius: 10px; font-size: 15px; font-family: Inter, system-ui, sans-serif; color: #16232A; background: #FDFDFD; outline: none;" style-focus="border-color: #32635D; box-shadow: 0 0 0 3px rgba(93,179,162,0.25);" />
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px;">
+                <div style="display: flex; flex-direction: column; gap: 7px; min-width: 0;">
+                  <label for="vs-tel" style="font-size: 13.5px; font-weight: 600; color: #2E3B42;">Téléphone <span style="font-weight: 400; color: #66757B;">(optionnel)</span></label>
+                  <input id="vs-tel" name="telephone" type="tel" style="width: 100%; box-sizing: border-box; min-width: 0; height: 46px; padding: 0 14px; border: 1px solid #BBC5C5; border-radius: 10px; font-size: 15px; font-family: Inter, system-ui, sans-serif; color: #16232A; background: #FDFDFD; outline: none;" style-focus="border-color: #32635D; box-shadow: 0 0 0 3px rgba(93,179,162,0.25);" />
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 7px; min-width: 0;">
+                  <label for="vs-region" style="font-size: 13.5px; font-weight: 600; color: #2E3B42;">Région viticole</label>
+                  <input id="vs-region" name="region" type="text" style="width: 100%; box-sizing: border-box; min-width: 0; height: 46px; padding: 0 14px; border: 1px solid #BBC5C5; border-radius: 10px; font-size: 15px; font-family: Inter, system-ui, sans-serif; color: #16232A; background: #FDFDFD; outline: none;" style-focus="border-color: #32635D; box-shadow: 0 0 0 3px rgba(93,179,162,0.25);" />
+                </div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 7px; min-width: 0;">
+                <label for="vs-surface" style="font-size: 13.5px; font-weight: 600; color: #2E3B42;">Surface approximative suivie</label>
+                <input id="vs-surface" name="surface" type="text" placeholder="ex. 12 ha" style="width: 100%; box-sizing: border-box; min-width: 0; height: 46px; padding: 0 14px; border: 1px solid #BBC5C5; border-radius: 10px; font-size: 15px; font-family: Inter, system-ui, sans-serif; color: #16232A; background: #FDFDFD; outline: none;" style-focus="border-color: #32635D; box-shadow: 0 0 0 3px rgba(93,179,162,0.25);" />
+              </div>
+              <label style="display: flex; gap: 11px; align-items: flex-start; font-size: 14.5px; line-height: 1.5; color: #2E3B42; cursor: pointer;">
+                <input type="checkbox" name="parcelle" style="width: 17px; height: 17px; margin: 2px 0 0; accent-color: #32635D;" />
+                Je souhaite tester VitiScan sur une parcelle précise
+              </label>
+              <div style="display: flex; flex-direction: column; gap: 7px; min-width: 0;">
+                <label for="vs-message" style="font-size: 13.5px; font-weight: 600; color: #2E3B42;">Message libre</label>
+                <textarea id="vs-message" name="message" rows="3" style="width: 100%; box-sizing: border-box; min-width: 0; padding: 12px 14px; border: 1px solid #BBC5C5; border-radius: 10px; font-size: 15px; font-family: Inter, system-ui, sans-serif; color: #16232A; background: #FDFDFD; outline: none; resize: vertical;" style-focus="border-color: #32635D; box-shadow: 0 0 0 3px rgba(93,179,162,0.25);"></textarea>
+              </div>
+              <label style="display: flex; gap: 11px; align-items: flex-start; font-size: 13.5px; line-height: 1.5; color: #66757B; cursor: pointer;">
+                <input type="checkbox" name="consentement" required="required" style="width: 17px; height: 17px; margin: 1px 0 0; accent-color: #32635D;" />
+                J'accepte d'être contacté au sujet de ma demande de démonstration VitiScan.
+              </label>
+              <button type="submit" style="height: 52px; border: none; border-radius: 10px; background: #32635D; color: #FDFDFD; font-size: 16px; font-weight: 600; font-family: Inter, system-ui, sans-serif; cursor: pointer; margin-top: 4px;" style-hover="background: #3D8276;" style-focus="outline: 2px solid #5DB3A2; outline-offset: 3px;">Demander une démonstration</button>
+            </form>
+          </sc-if>
+          <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+            <div role="status" style="display: flex; flex-direction: column; gap: 16px; padding: 24px 4px; text-align: center; align-items: center;">
+              <svg width="52" height="52" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                <circle cx="28" cy="28" r="21" stroke="#32635D" stroke-width="3"></circle>
+                <circle cx="28" cy="20" r="5.3" fill="#5DB3A2"></circle>
+                <circle cx="20" cy="32" r="5.3" fill="#5DB3A2"></circle>
+                <circle cx="36" cy="32" r="5.3" fill="#5DB3A2"></circle>
+              </svg>
+              <h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em;">Merci. Votre demande a bien été reçue.</h3>
+              <p style="margin: 0; max-width: 380px; font-size: 15.5px; line-height: 1.6; color: #2E3B42;">Nous reviendrons vers vous pour qualifier les parcelles et préparer une démonstration adaptée.</p>
+              <p style="margin: 8px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: #9CA4A8;">DÉMO · ÉTAT SUCCÈS DU FORMULAIRE</p>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer data-screen-label="Footer" style="background: #16232A; color: #9CA4A8; border-top: 1px solid rgba(231,238,240,0.1); padding: 64px clamp(20px, 4.5vw, 32px) 40px;">
+  <div style="max-width: 1160px; margin: 0 auto;">
+    <div style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; align-items: flex-start; margin-bottom: 48px;">
+      <div style="max-width: 380px;">
+        <div style="display: flex; align-items: center; gap: 11px; margin-bottom: 16px;">
+          <svg width="32" height="32" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+            <circle cx="28" cy="28" r="21" stroke="#DCE6E8" stroke-width="3.4"></circle>
+            <circle cx="28" cy="20" r="5.3" fill="#5DB3A2"></circle>
+            <circle cx="20" cy="32" r="5.3" fill="#5DB3A2"></circle>
+            <circle cx="36" cy="32" r="5.3" fill="#5DB3A2"></circle>
+          </svg>
+          <span style="font-size: 18px; font-weight: 700; letter-spacing: -0.4px; color: #E7EEF0;">VitiScan</span>
+        </div>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.6;">Analyse parcellaire et aide à la décision pour la viticulture.</p>
+      </div>
+      <nav aria-label="Liens de bas de page" style="display: flex; flex-wrap: wrap; gap: 14px 32px;">
+        <a href="#methode" style="font-size: 14.5px; color: #E7EEF0;" style-hover="color: #5DB3A2;" style-focus="outline: 2px solid #5DB3A2; outline-offset: 3px; border-radius: 4px;">Méthode</a>
+        <a href="#benefices" style="font-size: 14.5px; color: #E7EEF0;" style-hover="color: #5DB3A2;" style-focus="outline: 2px solid #5DB3A2; outline-offset: 3px; border-radius: 4px;">Bénéfices</a>
+        <a href="#faq" style="font-size: 14.5px; color: #E7EEF0;" style-hover="color: #5DB3A2;" style-focus="outline: 2px solid #5DB3A2; outline-offset: 3px; border-radius: 4px;">FAQ</a>
+        <a href="#demo" style="font-size: 14.5px; color: #E7EEF0;" style-hover="color: #5DB3A2;" style-focus="outline: 2px solid #5DB3A2; outline-offset: 3px; border-radius: 4px;">Contact</a>
+        <a href="#haut" style="font-size: 14.5px; color: #E7EEF0;" style-hover="color: #5DB3A2;" style-focus="outline: 2px solid #5DB3A2; outline-offset: 3px; border-radius: 4px;">Mentions légales</a>
+        <a href="#haut" style="font-size: 14.5px; color: #E7EEF0;" style-hover="color: #5DB3A2;" style-focus="outline: 2px solid #5DB3A2; outline-offset: 3px; border-radius: 4px;">Confidentialité</a>
+      </nav>
+    </div>
+    <div style="border-top: 1px solid rgba(231,238,240,0.1); padding-top: 24px; display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: baseline;">
+      <p style="margin: 0; max-width: 640px; font-size: 13px; line-height: 1.6;">Les analyses VitiScan sont des outils d'aide à la décision. Elles ne remplacent pas l'observation terrain ni l'expertise agronomique locale.</p>
+      <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #9CA4A8;">© 2026 VITISCAN · EU REGION</p>
+    </div>
+  </div>
+</footer>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;faqExclusive&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Comportement&quot;},
+  &quot;formState&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;formulaire&quot;, &quot;succès&quot;], &quot;default&quot;: &quot;formulaire&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;États&quot;}
+}">
+class Component extends DCLogic {
+  state = { open: { 0: true }, submitted: false, menuOpen: false };
+
+  toggleFaq(i) {
+    this.setState((s) => {
+      const exclusive = this.props.faqExclusive ?? true;
+      const wasOpen = !!s.open[i];
+      const open = exclusive ? {} : Object.assign({}, s.open);
+      if (!wasOpen) open[i] = true;
+      else delete open[i];
+      return { open };
+    });
+  }
+
+  renderVals() {
+    const faqData = [
+      { q: "VitiScan remplace-t-il les observations terrain ?", a: "Non. VitiScan aide à mieux les cibler. Le terrain reste indispensable pour confirmer une hypothèse agronomique." },
+      { q: "Est-ce un outil de diagnostic maladie ou carence ?", a: "Non, pas seul. Certaines variations peuvent être compatibles avec plusieurs causes. VitiScan signale les zones à vérifier et indique le niveau de confiance, sans conclure abusivement." },
+      { q: "Pourquoi ne pas simplement utiliser une carte NDVI ?", a: "Une carte brute peut être trompeuse si la parcelle est mal identifiée, si l'image est mauvaise ou si les pixels utiles sont insuffisants. VitiScan ajoute la sélection, le contrôle qualité, le contexte et l'interprétation prudente." },
+      { q: "La donnée satellite est-elle toujours suffisante ?", a: "Non. Les petites parcelles, les nuages, les bordures, les chemins ou une résolution insuffisante peuvent limiter l'analyse. Dans ce cas, VitiScan le signale et recommande une autre source ou une vérification terrain." },
+      { q: "Peut-on analyser plusieurs parcelles ?", a: "Oui. La valeur augmente souvent lorsqu'on compare plusieurs parcelles, plusieurs dates ou plusieurs zones d'une même exploitation." },
+      { q: "Quels types de données sont utilisés ?", a: "VitiScan peut s'appuyer sur des données publiques, cadastrales, géographiques, satellite et, si nécessaire, sur des sources à plus haute résolution. Les données utilisées sont sélectionnées selon leur utilité réelle et leur qualité." },
+      { q: "Combien coûte une démonstration ?", a: "Contactez-nous pour une démonstration adaptée à votre exploitation." },
+      { q: "Puis-je tester VitiScan sur une parcelle précise ?", a: "Oui. Une démonstration peut être préparée à partir d'une ou plusieurs parcelles identifiées, sous réserve que leur localisation soit confirmée." }
+    ];
+    const faqs = faqData.map((f, i) => ({
+      q: f.q,
+      a: f.a,
+      open: !!this.state.open[i],
+      icon: this.state.open[i] ? "−" : "+",
+      toggle: () => this.toggleFaq(i)
+    }));
+    const submitted = this.props.formState === "succès" || this.state.submitted;
+    return {
+      menuOpen: this.state.menuOpen,
+      menuClosed: !this.state.menuOpen,
+      toggleMenu: () => this.setState((s) => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      faqs,
+      submitted,
+      notSubmitted: !submitted,
+      onSubmit: (e) => {
+        e.preventDefault();
+        this.setState({ submitted: true });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

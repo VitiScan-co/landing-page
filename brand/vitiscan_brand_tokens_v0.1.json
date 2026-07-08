@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "name": "VitiScan brand tokens",
+    "version": "0.1",
+    "source": "Prototype S1 (page_01.png)",
+    "usage": "Base Tailwind theme.extend.colors — ne pas remplacer la palette."
+  },
+  "color": {
+    "ink": "#16232A",
+    "ink-muted": "#2E3B42",
+    "surface": "#FDFDFD",
+    "text-on-dark": "#E7EEF0",
+    "muted": "#9CA4A8",
+    "border-soft": "#BBC5C5",
+    "teal": "#32635D",
+    "teal-hover": "#3D8276",
+    "mint": "#5DB3A2",
+    "teal-dark": "#234F4B"
+  },
+  "colorDerived": {
+    "body-on-light": "#2E3B42",
+    "muted-on-light": "#66757B",
+    "hairline-on-light": "rgba(22,35,42,0.10)",
+    "hairline-on-dark": "rgba(231,238,240,0.12)",
+    "card-on-dark": "rgba(231,238,240,0.04)",
+    "mint-zone-strong": "rgba(93,179,162,0.85)",
+    "mint-zone-mid": "rgba(93,179,162,0.42)",
+    "mint-zone-weak": "rgba(93,179,162,0.14)"
+  },
+  "typography": {
+    "sans": "Inter, system-ui, sans-serif",
+    "mono": "'IBM Plex Mono', monospace",
+    "scale": {
+      "h1": { "desktop": "58px/1.08", "tablet": "44px/1.1", "mobile": "34px/1.15", "weight": 700, "tracking": "-0.025em" },
+      "h2": { "desktop": "38px/1.15", "tablet": "32px/1.2", "mobile": "27px/1.25", "weight": 700, "tracking": "-0.02em" },
+      "h3": { "all": "19px/1.4", "weight": 650 },
+      "body": { "desktop": "17px/1.65", "mobile": "16px/1.6", "weight": 400 },
+      "small": { "all": "14.5px/1.55" },
+      "micro-label": { "all": "12px", "family": "mono", "weight": 500, "tracking": "0.18em", "transform": "uppercase" }
+    }
+  },
+  "spacing": { "scale": [4, 8, 12, 16, 24, 32, 48, 64, 96, 128], "sectionY": { "desktop": 104, "tablet": 80, "mobile": 64 } },
+  "radius": { "button": 10, "input": 10, "card": 14, "panel": 16, "chip": 999 },
+  "shadow": { "card-hover": "0 10px 30px rgba(22,35,42,0.08)" },
+  "grid": {
+    "desktop": { "columns": 12, "maxWidth": 1160, "gutter": 24, "margin": 32 },
+    "tablet": { "columns": 8, "gutter": 20, "margin": 28 },
+    "mobile": { "columns": 4, "gutter": 16, "margin": 20 }
+  }
+}
